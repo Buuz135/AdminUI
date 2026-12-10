@@ -1,3 +1,7 @@
+# 1.0.8
+
+* Updated to version 0.8.0
+
 # 1.0.7
 
 * Updated to version 0.5.0

@@ -109,7 +109,7 @@ public class AdminUI extends JavaPlugin {
                 map.put((AbstractOptionSpec<?>) Options.BACKUP_DIRECTORY, List.of(this.backupConfiguration.getFolder()));
                 int frequencyMinutes = Math.max(this.backupConfiguration.getBackupFrequency(), 1);
                 this.getLogger().at(Level.INFO).log("Scheduled backup to run every %d minute(s)", frequencyMinutes);
-                HytaleServer.SCHEDULED_EXECUTOR.scheduleWithFixedDelay(() -> {
+                HytaleServer.get().getTaskRegistry().scheduleWithFixedDelay(() -> {
                     try {
                         this.getLogger().at(Level.INFO).log("Backing up universe...");
                         Universe.get().runBackup().thenAccept((aVoid) -> this.getLogger().at(Level.INFO).log("Completed scheduled backup."));
